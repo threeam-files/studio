@@ -1,5 +1,8 @@
 # Changelog · Three A.M. Files Studio
 
+## v1.0.1 (2026-12-28)
+- Tema gelap yang nyaman di mata: latar abu gelap (bukan hitam pekat), teks putih gading, aksen merah bata yang diredam, panel naskah gelap dengan huruf Lora.
+
 ## v1.0.0 (2026-12-28)
 Rilis pertama.
 - Lima genre: thriller, action, horor, petualangan, misteri gelap, masing-masing dengan beat, palet emosi, trope, cliffhanger, aspek kritikus, dan gaya sampul sendiri.
