@@ -1,0 +1,10 @@
+# Changelog · Three A.M. Files Studio
+
+## v1.0.0 (2026-12-28)
+Rilis pertama.
+- Lima genre: thriller, action, horor, petualangan, misteri gelap, masing-masing dengan beat, palet emosi, trope, cliffhanger, aspek kritikus, dan gaya sampul sendiri.
+- DNA Three A.M. Files: tajam, dingin, sinematik; batas konten dewasa (kekerasan dan horor boleh, adegan intim hanya tersirat, tanpa deskripsi seksual eksplisit).
+- Bawaan 30 bab × 2.000 kata; peran uang bawaan "tipis"; tokoh utama minimal 18 tahun.
+- Alur lengkap: riset pasar 5 ide berperingkat, konsep, kerangka, bab dengan rubrik nilai 9/6, daftar periksa, bank pelajaran, kritikus ketat, Story Bible, adaptasi bahasa Inggris.
+- Ekspor PDF, EPUB, DOCX, TXT, paket unggah platform; pilihan "Tandai 18+" dan pernyataan AI (tidak dicentang secara bawaan).
+- Skill Gemini `penulis-threeam`.
