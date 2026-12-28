@@ -1,5 +1,8 @@
 # Changelog · Three A.M. Files Studio
 
+## v1.0.2 (2026-12-28)
+- Kembali ke tema terang: abu dingin kebiruan (bukan krem), panel putih kebiruan, kepala gelap arang dengan garis merah tua, aksen merah tua.
+
 ## v1.0.1 (2026-12-28)
 - Tema gelap yang nyaman di mata: latar abu gelap (bukan hitam pekat), teks putih gading, aksen merah bata yang diredam, panel naskah gelap dengan huruf Lora.
 
