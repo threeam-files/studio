@@ -1,5 +1,9 @@
 # Changelog · Three A.M. Files Studio
 
+## v1.0.4 (2026-12-28)
+- **Prompt terpotong saat ditempel ke Gemini**: jumlah karakter tampil di samping tombol Salin, dengan peringatan merah bila lebih dari 30.000 karakter (pakai Unduh .txt lalu lampirkan). Story Bible lebih ringkas untuk bab-bab jauh (ringkasan 12 kata) dan pengetahuan tokoh dibatasi 6 butir terakhir; fakta WAJIB COCOK tetap utuh.
+- **Pernyataan AI tidak dicentang secara bawaan** di sampul ("Ilustrasi dibuat dengan AI") maupun ekspor; pilihan yang sudah dicentang di proyek tetap tersimpan.
+
 ## v1.0.3 (2026-12-28)
 - **Kritikus tidak lagi "TIDAK SAH" karena bukti batas_konten kosong**: null, kosong, atau "tidak ada pelanggaran" diterima (batas konten tetap diperiksa mesin baris demi baris); bukti berupa daftar digabung otomatis; prompt kritikus memberi aturan tegas.
 - **Panjang naskah**: kelebihan sampai 10% di atas batas atas cukup peringatan; lebih dari itu, atau kurang dari batas bawah, tetap ditolak. Prompt menyebut target dan batas atas dengan tegas.
