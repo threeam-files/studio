@@ -1,4 +1,4 @@
-# Three A.M. Files · Studio (v1.0.2)
+# Three A.M. Files · Studio (v1.0.3)
 
 Dashboard penulisan novel **tanpa AI** untuk GitHub Pages. **AI menulis, dashboard mengatur.** Gemini (skill **/penulis-threeam**) menulis konsep, kerangka, dan setiap bab. Dashboard memeriksa format, batas konten, logika, gaya, dan kontinuitas, menjalankan kritikus, lalu merakit PDF, EPUB, DOCX, dan paket unggah platform.
 

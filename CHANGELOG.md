@@ -1,5 +1,10 @@
 # Changelog · Three A.M. Files Studio
 
+## v1.0.3 (2026-12-28)
+- **Kritikus tidak lagi "TIDAK SAH" karena bukti batas_konten kosong**: null, kosong, atau "tidak ada pelanggaran" diterima (batas konten tetap diperiksa mesin baris demi baris); bukti berupa daftar digabung otomatis; prompt kritikus memberi aturan tegas.
+- **Panjang naskah**: kelebihan sampai 10% di atas batas atas cukup peringatan; lebih dari itu, atau kurang dari batas bawah, tetap ditolak. Prompt menyebut target dan batas atas dengan tegas.
+- **Ringkasan bab**: batas 150 kata dan fakta_baru 10 butir; kelebihan dipangkas otomatis (di akhir kalimat) dengan catatan, tidak ditolak.
+
 ## v1.0.2 (2026-12-28)
 - Kembali ke tema terang: abu dingin kebiruan (bukan krem), panel putih kebiruan, kepala gelap arang dengan garis merah tua, aksen merah tua.
 
