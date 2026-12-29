@@ -20,11 +20,11 @@
   E.publik = (t) => NV.gantiNovela(E.bersih(t));
   // Label keluaran per bahasa
   E.LABEL = {
-    id: { bab: 'Bab', epilog: 'Epilog', bonus: 'Bonus Edisi Lengkap', isi: 'Daftar Isi', hak: 'Hak Cipta', persembahan: 'Persembahan', catatan: 'Catatan Penulis', tentang: (n) => `Tentang ${n}`, karya: (n) => `Karya Lain ${n}`, lanjut: 'Lanjutkan Membaca', sampul: 'Sampul', belakang: 'Sampul belakang', halaman: 'Halaman',
+    id: { bab: 'Bab', epilog: 'Epilog', bonus: 'Bonus Edisi Lengkap', isi: 'Daftar Isi', hak: 'Hak Cipta', persembahan: 'Persembahan', catatan: 'Catatan Lapangan', tentang: () => 'Profil Penulis', karya: (n) => `Karya Lain ${n}`, lanjut: 'Lanjutkan Membaca', sampul: 'Sampul', belakang: 'Sampul belakang', halaman: 'Halaman',
       hakcipta: (j, th, pen) => [`${j}`, `© ${th} ${pen}. Hak cipta dilindungi undang-undang.`, 'Dilarang memperbanyak sebagian atau seluruh isi buku ini dalam bentuk apa pun tanpa izin tertulis dari penulis.', 'Buku ini adalah karya fiksi. Nama, tokoh, tempat, dan peristiwa merupakan hasil imajinasi; kemiripan dengan kejadian atau orang nyata adalah kebetulan belaka.'],
       sampel: (a, b) => `Ini adalah sampel bacaan (Bab ${a}-${b}).`, lanjutIsi: (j) => `Cerita ini berlanjut di edisi lengkap "${j}".`, penutupKarya: (h) => (h ? `Berkas lain Three A.M. Files: ${h}` : 'Berkas lain Three A.M. Files menunggu dibuka.'), oleh: 'karya',
       geser: 'Geser →', tentangCerita: 'Tentang cerita ini', baca: 'Baca sekarang', epilogEks: 'Epilog · eksklusif edisi lengkap', linkBio: (h) => `Link di bio ${h}`, tayang: (n) => `Bab ${n} sudah tayang`, tayangTgl: (n, t) => `Bab ${n} tayang ${t}`, tamat: 'Tamat' },
-    en: { bab: 'Chapter', epilog: 'Epilogue', bonus: 'Complete Edition Bonus', isi: 'Contents', hak: 'Copyright', persembahan: 'Dedication', catatan: "Author's Note", tentang: (n) => `About ${n}`, karya: (n) => `More by ${n}`, lanjut: 'Keep Reading', sampul: 'Cover', belakang: 'Back cover', halaman: 'Page',
+    en: { bab: 'Chapter', epilog: 'Epilogue', bonus: 'Complete Edition Bonus', isi: 'Contents', hak: 'Copyright', persembahan: 'Dedication', catatan: 'Field Notes', tentang: () => 'Author Profile', karya: (n) => `More by ${n}`, lanjut: 'Keep Reading', sampul: 'Cover', belakang: 'Back cover', halaman: 'Page',
       hakcipta: (j, th, pen) => [`${j}`, `© ${th} ${pen}. All rights reserved.`, 'No part of this book may be reproduced in any form without written permission from the author.', 'This is a work of fiction. Names, characters, places, and events are products of the imagination; any resemblance to actual persons or events is coincidental.'],
       sampel: (a, b) => `This is a reading sample (Chapters ${a}-${b}).`, lanjutIsi: (j) => `The story continues in the complete edition of "${j}".`, penutupKarya: (h) => (h ? `More files from Three A.M. Files: ${h}` : 'More files are waiting to be opened.'), oleh: 'by',
       geser: 'Swipe →', tentangCerita: 'About this story', baca: 'Read now', epilogEks: 'Epilogue · complete edition exclusive', linkBio: (h) => `Link in bio ${h}`, tayang: (n) => `Chapter ${n} is out now`, tayangTgl: (n, t) => `Chapter ${n} drops ${t}`, tamat: 'The End' }
@@ -63,20 +63,22 @@
   // ----------------------------------------------------------------------
   // EPUB 3
   // ----------------------------------------------------------------------
-  const CSS_EPUB = `body{font-family:Georgia,serif;line-height:1.6;margin:0 5%;}
-h1{font-size:1.5em;text-align:center;margin:2.5em 0 .3em;font-weight:normal;}
-h2{font-size:1em;text-align:center;margin:0 0 2em;font-style:italic;font-weight:normal;color:#555;}
+  const CSS_EPUB = `body{font-family:'Source Serif 4',Georgia,serif;line-height:1.6;margin:0 5%;}
+h1{font-family:'IBM Plex Mono','Courier New',monospace;font-size:.75em;letter-spacing:.2em;text-transform:uppercase;text-align:left;margin:2.5em 0 .4em;font-weight:bold;color:#C1121F;}
+h2{font-family:Oswald,'Arial Narrow',Impact,sans-serif;font-size:1.6em;text-transform:uppercase;text-align:left;margin:0 0 .3em;font-weight:bold;letter-spacing:.02em;}
+h2:after{content:'';display:block;width:2.2em;border-bottom:3px solid #C1121F;margin:.4em 0 1.6em;}
 p{margin:0;text-indent:1.4em;text-align:justify;}
 p.awal{text-indent:0;}
-p.adegan{text-indent:0;text-align:center;margin:1.2em 0;} p.adegan img{width:5em;height:auto;}
-.persembahan{text-align:center;margin-top:35%;font-style:italic;} .persembahan p{text-align:center;text-indent:0;}
-.monogram{text-align:center;margin:0 0 1.5em;text-indent:0;} .monogram img{width:3.5em;height:auto;}
-.tengah{text-align:center;text-indent:0;}
-.judulbuku{text-align:center;margin-top:30%;} .judulbuku h1{font-size:2em;margin:0;} .judulbuku p{text-align:center;text-indent:0;margin-top:1em;letter-spacing:.15em;}
-.hakcipta p{text-indent:0;font-size:.8em;margin-bottom:.8em;text-align:left;}
+p.adegan{text-indent:0;text-align:center;margin:1.2em 0;} p.adegan img{width:4em;height:auto;}
+.persembahan{text-align:left;margin-top:35%;font-style:italic;} .persembahan p{text-align:left;text-indent:0;}
+.monogram{text-align:left;margin:0 0 1.5em;text-indent:0;} .monogram img{width:6em;height:auto;}
+.tengah{text-align:left;text-indent:0;}
+.judulbuku{text-align:left;margin-top:30%;} .judulbuku h1{font-family:Oswald,'Arial Narrow',Impact,sans-serif;font-size:2.2em;letter-spacing:0;color:inherit;margin:0;} .judulbuku p{text-align:left;text-indent:0;margin-top:1em;letter-spacing:.2em;font-family:'IBM Plex Mono','Courier New',monospace;font-size:.8em;}
+.hakcipta p{text-indent:0;font-size:.78em;margin-bottom:.8em;text-align:left;font-family:'IBM Plex Mono','Courier New',monospace;}
 .sampul{margin:0;padding:0;text-align:center;} .sampul img{max-width:100%;max-height:100%;}
-.daftarkarya{text-align:center;margin-top:1em;} .karya{display:inline-block;width:42%;margin:0 3% 1.4em;vertical-align:top;text-align:center;page-break-inside:avoid;break-inside:avoid;} .karya.tunggal{width:70%;} .karya img{width:100%;height:auto;box-shadow:0 2px 6px rgba(0,0,0,.25);} .karya p{text-indent:0;text-align:center;} .karya .kj{font-weight:bold;margin-top:.5em;} .karya .kt{font-style:italic;font-size:.85em;color:#555;}
-.penutupkarya{margin-top:1.5em;font-style:italic;}`;
+nav#toc ol{list-style:none;padding:0;} nav#toc li{border-bottom:1px solid #ccc;padding:.35em 0;font-family:'IBM Plex Mono','Courier New',monospace;font-size:.9em;}
+.daftarkarya{text-align:left;margin-top:1em;} .karya{display:inline-block;width:42%;margin:0 3% 1.4em 0;vertical-align:top;text-align:left;page-break-inside:avoid;break-inside:avoid;} .karya.tunggal{width:70%;} .karya img{width:100%;height:auto;} .karya p{text-indent:0;text-align:left;} .karya .kj{font-family:Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;margin-top:.5em;} .karya .kt{font-size:.85em;color:#555;}
+.penutupkarya{margin-top:1.5em;font-family:'IBM Plex Mono','Courier New',monospace;font-size:.85em;}`;
   const xhtml = (judul, body, lang) => `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lang}" lang="${lang}"><head><meta charset="UTF-8"/><title>${escX(judul)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>${body}</body></html>`;
   const htmlBab = (bg) => {
     let awal = true; const ps = paragrafDari(bg.isi).map((x) => { if (adalahPemisah(x)) { awal = true; return '<p class="adegan"><img src="images/ornamen.png" alt="* * *"/></p>'; } const c = awal ? ' class="awal"' : ''; awal = false; return `<p${c}>${escX(x)}</p>`; }).join('\n');
@@ -180,12 +182,12 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
   // ----------------------------------------------------------------------
   const muatSkrip = (src) => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error('Gagal memuat ' + src)); document.head.appendChild(sc); });
   const keBase64 = (buf) => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
-  const FONT_PDF = { 'lora-400.woff': 'fonts/lora-latin-400-normal.woff', 'lora-400i.woff': 'fonts/lora-latin-400-italic.woff', 'lora-700.woff': 'fonts/lora-latin-700-normal.woff', 'lora-700i.woff': 'fonts/lora-latin-700-italic.woff', 'dmserif.woff': 'fonts/dm-serif-display-latin-400-normal.woff' };
+  const FONT_PDF = { 'oswald-500.ttf': 'fonts/oswald-500.ttf', 'oswald-700.ttf': 'fonts/oswald-700.ttf', 'plexmono-400.ttf': 'fonts/plexmono-400.ttf', 'plexmono-600.ttf': 'fonts/plexmono-600.ttf', 'sourceserif-400.ttf': 'fonts/sourceserif-400.ttf', 'sourceserif-400i.ttf': 'fonts/sourceserif-400i.ttf', 'sourceserif-700.ttf': 'fonts/sourceserif-700.ttf', 'sourceserif-700i.ttf': 'fonts/sourceserif-700i.ttf', 'lora-400.woff': 'fonts/lora-latin-400-normal.woff', 'lora-400i.woff': 'fonts/lora-latin-400-italic.woff', 'lora-700.woff': 'fonts/lora-latin-700-normal.woff', 'lora-700i.woff': 'fonts/lora-latin-700-italic.woff', 'dmserif.woff': 'fonts/dm-serif-display-latin-400-normal.woff' };
   E.muatPdfMake = async () => {
     if (!root.pdfMake) await muatSkrip('js/vendor/pdfmake.min.js');
     const pm = root.pdfMake; pm.vfs = pm.vfs || {};
     for (const [nama, url] of Object.entries(FONT_PDF)) if (!pm.vfs[nama]) { const r = await fetch(url); if (!r.ok) throw new Error('Font tidak ditemukan: ' + url); pm.vfs[nama] = keBase64(await r.arrayBuffer()); }
-    pm.fonts = { Lora: { normal: 'lora-400.woff', italics: 'lora-400i.woff', bold: 'lora-700.woff', bolditalics: 'lora-700i.woff' }, DMSerif: { normal: 'dmserif.woff', italics: 'dmserif.woff', bold: 'dmserif.woff', bolditalics: 'dmserif.woff' } };
+    pm.fonts = { Oswald: { normal: 'oswald-500.ttf', bold: 'oswald-700.ttf', italics: 'oswald-500.ttf', bolditalics: 'oswald-700.ttf' }, Mono: { normal: 'plexmono-400.ttf', bold: 'plexmono-600.ttf', italics: 'plexmono-400.ttf', bolditalics: 'plexmono-600.ttf' }, Serif: { normal: 'sourceserif-400.ttf', italics: 'sourceserif-400i.ttf', bold: 'sourceserif-700.ttf', bolditalics: 'sourceserif-700i.ttf' }, Lora: { normal: 'lora-400.woff', italics: 'lora-400i.woff', bold: 'lora-700.woff', bolditalics: 'lora-700i.woff' }, DMSerif: { normal: 'dmserif.woff', italics: 'dmserif.woff', bold: 'dmserif.woff', bolditalics: 'dmserif.woff' } };
     return pm;
   };
 
@@ -198,56 +200,60 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
     // Sampul digambar ulang pada rasio A5 (1:1,414) agar tidak tertarik/gepeng
     const depan = (await E.gambarSampul(p, 1240, 1754)).toDataURL('image/jpeg', 0.9);
     const orn = (await E.ornamen(p, 480)).toDataURL('image/png');
-    const mono = (await E.monogram(p, 240)).toDataURL('image/png');
+    const mono = (await E.monogram(p, 480)).toDataURL('image/png'); const AK = E.AKSEN; const en = p.snap.bahasa.id === 'en';
+    const garisMerah = (lb, tb, m) => ({ canvas: [{ type: 'rect', x: 0, y: 0, w: lb, h: tb, color: AK }], margin: m || [0, 0, 0, 0] });
     const isi = [];
     let halamanDepan = 0;
     // 1. sampul depan
     isi.push({ image: depan, width: W, height: H, absolutePosition: { x: 0, y: 0 } }); halamanDepan++;
-    // 2. halaman judul
-    isi.push({ stack: [{ image: mono, width: 52, alignment: 'center', margin: [0, 120, 0, 24] }, { text: B.judul, font: 'DMSerif', fontSize: 26, alignment: 'center', lineHeight: 1.1 }, { text: B.pen, alignment: 'center', characterSpacing: 2, margin: [0, 14, 0, 0], color: '#444' }], pageBreak: 'before' }); halamanDepan++;
-    // 3. hak cipta
-    isi.push({ stack: B.hakcipta.map((x) => ({ text: x, fontSize: 7.5, lineHeight: 1.25, margin: [0, 0, 0, 6], color: '#333' })), margin: [0, 250, 0, 0], pageBreak: 'before' }); halamanDepan++;
+    // 2. halaman judul (rata kiri, tegas)
+    isi.push({ stack: [{ text: 'THREE A.M. FILES', font: 'Mono', bold: true, fontSize: 7.5, characterSpacing: 2.5, color: AK, margin: [0, 40, 0, 0] }, garisMerah(34, 4, [0, 150, 0, 14]), { text: B.judul.toUpperCase(), font: 'Oswald', bold: true, fontSize: 28, lineHeight: 1.02 }, { image: mono, width: 96, margin: [-4, 120, 0, 0] }], pageBreak: 'before' }); halamanDepan++;
+    // 3. hak cipta (catatan arsip)
+    isi.push({ stack: [{ text: B.L.hak.toUpperCase(), font: 'Mono', bold: true, fontSize: 7, characterSpacing: 2, color: AK, margin: [0, 0, 0, 4] }, { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 327, y2: 0, lineWidth: 0.6, lineColor: '#999' }], margin: [0, 0, 0, 8] }, ...B.hakcipta.map((x) => ({ text: x, font: 'Mono', fontSize: 6.8, lineHeight: 1.3, margin: [0, 0, 0, 6], color: '#333' }))], margin: [0, 230, 0, 0], pageBreak: 'before' }); halamanDepan++;
     // 4. persembahan (opsional)
-    if (B.persembahan) { isi.push({ stack: paragrafDari(B.persembahan).map((x) => ({ text: x, italics: true, alignment: 'center', margin: [0, 0, 0, 6] })), margin: [24, 190, 24, 0], pageBreak: 'before' }); halamanDepan++; }
-    // 5. daftar isi (manual, nomor dari lintasan pertama; halaman depan tidak dinomori)
-    const entriDaftar = [...B.bagian.map((bg) => ({ id: bg.id, teks: `${bg.label} · ${bg.judul}` })), ...B.belakang.map((bg) => ({ id: 'bel_' + bg.id, teks: bg.label }))];
+    if (B.persembahan) { isi.push({ stack: [{ text: en ? 'FOR' : 'UNTUK', font: 'Mono', bold: true, fontSize: 7, characterSpacing: 2.5, color: AK, margin: [0, 0, 0, 10] }, ...paragrafDari(B.persembahan).map((x) => ({ text: x, italics: true, margin: [0, 0, 0, 6] }))], margin: [0, 190, 40, 0], pageBreak: 'before' }); halamanDepan++; }
+    // 5. daftar isi: baris rata kiri, nomor merah, garis tipis antarbaris
+    const nomorDari = (bg) => { const m = /(\d+)\s*$/.exec(bg.label || ''); return bg.jenis === 'bab' && m ? m[1].padStart(2, '0') : bg.jenis === 'epilog' ? 'EP' : '+'; };
+    const entriDaftar = [...B.bagian.map((bg) => ({ id: bg.id, no: nomorDari(bg), teks: bg.jenis === 'bab' ? bg.judul : `${bg.label} · ${bg.judul}` })), ...B.belakang.map((bg) => ({ id: 'bel_' + bg.id, no: '—', teks: bg.label }))];
     const geser = posisi && posisi[B.bagian[0] ? B.bagian[0].id : ''] ? posisi[B.bagian[0].id] - 1 : 0;
-    isi.push({ text: B.L.isi, font: 'DMSerif', fontSize: 18, alignment: 'center', margin: [0, 30, 0, 18], pageBreak: 'before' });
-    isi.push({ table: { widths: ['*', 'auto'], body: entriDaftar.map((e) => [{ text: e.teks, fontSize: 10, margin: [0, 2, 0, 2] }, { text: posisi && posisi[e.id] ? String(posisi[e.id] - geser) : '000', fontSize: 10, alignment: 'right', margin: [0, 2, 0, 2] }]) }, layout: 'noBorders' });
+    isi.push({ text: B.L.isi.toUpperCase(), font: 'Oswald', bold: true, fontSize: 20, margin: [0, 24, 0, 6], pageBreak: 'before' });
+    isi.push({ canvas: [{ type: 'rect', x: 0, y: 0, w: 327, h: 2, color: '#111111' }], margin: [0, 0, 0, 6] });
+    isi.push({ table: { widths: [22, '*', 'auto'], body: entriDaftar.map((e) => [{ text: e.no, font: 'Mono', bold: true, fontSize: 8.5, color: AK, margin: [0, 4, 0, 4] }, { text: e.teks, fontSize: 9.8, margin: [0, 3, 0, 3] }, { text: posisi && posisi[e.id] ? String(posisi[e.id] - geser) : '000', font: 'Mono', fontSize: 8.5, alignment: 'right', margin: [0, 4, 0, 4] }]) }, layout: { hLineWidth: (i) => (i === 0 ? 0 : 0.5), vLineWidth: () => 0, hLineColor: () => '#bbbbbb', paddingLeft: () => 0, paddingRight: () => 0 } });
     halamanDepan++;
-    // 6. bab
+    // 6. bab: rata kiri, label mesin ketik merah, judul kapital, garis merah pendek
     B.bagian.forEach((bg) => {
       isi.push({ text: '', pageBreak: 'before' });
-      isi.push({ id: bg.id, text: bg.label.toUpperCase(), fontSize: 8.5, characterSpacing: 2.5, color: '#777', alignment: 'center', margin: [0, 46, 0, 6] });
-      isi.push({ text: bg.judul, font: 'DMSerif', fontSize: 19, alignment: 'center', margin: [0, 0, 0, 8] });
-      isi.push({ image: orn, width: 48, alignment: 'center', margin: [0, 0, 0, 22] });
+      isi.push({ id: bg.id, text: bg.jenis === 'bab' ? `${B.L.bab.toUpperCase()} ${nomorDari(bg)}` : bg.label.toUpperCase(), font: 'Mono', bold: true, fontSize: 8, characterSpacing: 2.5, color: AK, margin: [0, 40, 0, 6] });
+      isi.push({ text: bg.judul.toUpperCase(), font: 'Oswald', bold: true, fontSize: 19, lineHeight: 1.05, margin: [0, 0, 0, 8] });
+      isi.push(garisMerah(28, 3, [0, 0, 0, 22]));
       let awal = true;
       paragrafDari(bg.isi).forEach((x) => {
-        if (adalahPemisah(x)) { isi.push({ image: orn, width: 54, alignment: 'center', margin: [0, 10, 0, 10] }); awal = true; return; }
+        if (adalahPemisah(x)) { isi.push({ image: orn, width: 40, alignment: 'center', margin: [0, 10, 0, 10] }); awal = true; return; }
         isi.push({ text: segmenPDF(x), alignment: 'justify', leadingIndent: awal ? 0 : 14, margin: [0, 0, 0, 1.5] }); awal = false;
       });
     });
     // 7. bagian belakang (karya lain: kartu bergambar)
-    const kepalaBelakang = (bg) => ({ id: 'bel_' + bg.id, text: bg.label, font: 'DMSerif', fontSize: 17, alignment: 'center', margin: [0, bg.id === 'karya' ? 26 : 46, 0, 16] });
+    const kepalaBelakang = (bg) => ({ stack: [{ id: 'bel_' + bg.id, text: bg.label.toUpperCase(), font: 'Oswald', bold: true, fontSize: 17 }, garisMerah(28, 3, [0, 6, 0, 0])], margin: [0, bg.id === 'karya' ? 26 : 40, 0, 16] });
     for (const bg of B.belakang) if (bg.id === 'karya') bg._pdf = await E.kartuKaryaPDF(p, bg, kepalaBelakang(bg));
     B.belakang.forEach((bg) => {
       isi.push({ text: '', pageBreak: 'before' });
       isi.push(kepalaBelakang(bg));
-      if (bg.id === 'tentang') isi.push({ image: mono, width: 40, alignment: 'center', margin: [0, 0, 0, 14] });
+      if (bg.id === 'tentang') isi.push({ table: { widths: [70, '*'], body: [[{ text: en ? 'PEN NAME' : 'NAMA PENA', font: 'Mono', bold: true, fontSize: 7.5, color: AK }, { text: B.pen, font: 'Mono', fontSize: 8 }], [{ text: en ? 'HOURS' : 'JAM KERJA', font: 'Mono', bold: true, fontSize: 7.5, color: AK }, { text: '03:00', font: 'Mono', fontSize: 8 }]] }, layout: { hLineWidth: () => 0.5, vLineWidth: () => 0, hLineColor: () => '#bbbbbb', paddingTop: () => 4, paddingBottom: () => 4, paddingLeft: () => 0 }, margin: [0, 0, 0, 16] });
       if (bg.id === 'karya') { isi.push(...bg._pdf); return; }
       paragrafDari(bg.isi).forEach((x) => isi.push({ text: segmenPDF(x), alignment: 'justify', margin: [0, 0, 0, 6] }));
+      if (bg.id === 'tentang') isi.push({ image: mono, width: 80, margin: [-4, 18, 0, 0] });
     });
     // 8. sampul belakang
     const adaBelakang = !!opsi.sampul_belakang && !opsi.rentang;
-    if (adaBelakang) { const bel = (await E.sampulBelakang(p, 1240, 1754)).toDataURL('image/jpeg', 0.9); isi.push({ image: bel, width: W, height: H, absolutePosition: { x: 0, y: 0 }, pageBreak: 'before' }); }
+    if (adaBelakang) { const bel = (await E.sampulBelakang(p, 1240, 1754, opsi)).toDataURL('image/jpeg', 0.9); isi.push({ image: bel, width: W, height: H, absolutePosition: { x: 0, y: 0 }, pageBreak: 'before' }); }
     const awalIsi = geser || halamanDepan; // halaman sebelum Bab 1 tidak dinomori
     const polos = (c, n) => c <= awalIsi || (adaBelakang && c === n);
     return {
       pageSize: 'A5', pageMargins: [46, 58, 46, 58],
       info: { title: B.judul, author: B.pen, subject: B.deskripsi, keywords: B.kata_kunci.join(', '), creator: 'Three A.M. Files' },
-      defaultStyle: { font: 'Lora', fontSize: 10.5, lineHeight: 1.32, color: '#1a1a1a' },
-      header: (c, n) => (polos(c, n) ? null : { text: c % 2 ? B.judul : B.pen, alignment: 'center', fontSize: 7.5, italics: true, color: '#888', margin: [46, 26, 46, 0] }),
-      footer: (c, n) => (polos(c, n) ? null : { text: String(c - awalIsi), alignment: 'center', fontSize: 8.5, color: '#555', margin: [0, 22, 0, 0] }),
+      defaultStyle: { font: 'Serif', fontSize: 10.2, lineHeight: 1.35, color: '#161616' },
+      header: (c, n) => (polos(c, n) ? null : { text: `THREE A.M. FILES  ·  ${B.judul.toUpperCase()}`, font: 'Mono', fontSize: 6.3, characterSpacing: 1.2, alignment: c % 2 ? 'right' : 'left', color: '#9a9a9a', margin: [46, 26, 46, 0] }),
+      footer: (c, n) => (polos(c, n) ? null : { text: String(c - awalIsi).padStart(3, '0'), font: 'Mono', bold: true, alignment: c % 2 ? 'right' : 'left', fontSize: 7.5, color: AK, margin: [46, 22, 46, 0] }),
       pageBreakBefore: (node) => { if (E._posisi && node.id && node.startPosition) E._posisi[node.id] = node.startPosition.pageNumber; return false; },
       background: (c, ukuran) => (c === 1 ? { canvas: [{ type: 'rect', x: 0, y: 0, w: ukuran.width, h: ukuran.height, color: pal[2] }] } : null),
       content: isi
@@ -260,7 +266,7 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
   const A5_ISI = 419.53 - 92, CELAH = 16;
   // Muat atau tidaknya diukur dengan mesin PDF yang sama, bukan perkiraan
   const muatSehalaman = (pm, isi) => new Promise((res, rej) => {
-    let maks = 1; const dd = { pageSize: 'A5', pageMargins: [46, 58, 46, 58], defaultStyle: { font: 'Lora', fontSize: 10.5, lineHeight: 1.32 }, content: JSON.parse(JSON.stringify(isi)), pageBreakBefore: (node) => { (node.pageNumbers || []).forEach((h) => { if (h > maks) maks = h; }); return false; } };
+    let maks = 1; const dd = { pageSize: 'A5', pageMargins: [46, 58, 46, 58], defaultStyle: { font: 'Serif', fontSize: 10.2, lineHeight: 1.35 }, content: JSON.parse(JSON.stringify(isi)), pageBreakBefore: (node) => { (node.pageNumbers || []).forEach((h) => { if (h > maks) maks = h; }); return false; } };
     try { pm.createPdf(dd).getBlob(() => res(maks === 1)); } catch (e) { rej(e); }
   });
   E.kartuKaryaPDF = async (p, bg, kepala) => {
@@ -269,9 +275,9 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
     for (let h = 0; h < bagi.length; h++) {
       const n = bagi[h]; const kolom = n === 1 ? 1 : n <= 4 ? 2 : 3; const lebarKolom = kolom === 1 ? A5_ISI - 60 : (A5_ISI - CELAH * (kolom - 1)) / kolom; const uj = n === 1 ? 14 : kolom === 2 ? 11 : 9.5, ut = n === 1 ? 9.5 : kolom === 2 ? 8.5 : 7.5; const mulai = awal;
       const susun = (lebar) => {
-        const kartu = (k) => { const x = bg.karya[k]; return { width: lebarKolom, stack: [{ image: gambar[k], width: lebar, alignment: 'center', margin: [0, 0, 0, 7] }, { text: x.judul, font: 'DMSerif', fontSize: uj, lineHeight: 1.12, alignment: 'center', margin: [0, 0, 0, 3] }, ...(x.tagline ? [{ text: x.tagline, italics: true, fontSize: ut, lineHeight: 1.22, alignment: 'center', color: '#555' }] : [])] }; };
+        const kartu = (k) => { const x = bg.karya[k]; return { width: lebarKolom, stack: [{ image: gambar[k], width: lebar, alignment: 'center', margin: [0, 0, 0, 7] }, { text: String(x.judul || '').toUpperCase(), font: 'Oswald', bold: true, fontSize: uj, lineHeight: 1.08, alignment: 'center', margin: [0, 0, 0, 3] }, ...(x.tagline ? [{ text: x.tagline, italics: true, fontSize: ut, lineHeight: 1.22, alignment: 'center', color: '#555' }] : [])] }; };
         const baris = []; for (let i = 0; i < n; i += kolom) { const isi = []; for (let k = i; k < Math.min(n, i + kolom); k++) isi.push(kartu(mulai + k)); baris.push({ columns: [{ width: '*', text: '' }, ...isi, { width: '*', text: '' }], columnGap: 0, unbreakable: true, margin: [0, 0, 0, 14] }); if (isi.length > 1) { const c = baris[baris.length - 1].columns; for (let k = c.length - 3; k >= 1; k--) c.splice(k + 1, 0, { width: CELAH, text: '' }); } }
-        if (h === bagi.length - 1) baris.push({ text: bg.penutup, italics: true, alignment: 'center', fontSize: 9.5, color: '#444', margin: [0, 6, 0, 0] });
+        if (h === bagi.length - 1) baris.push({ text: bg.penutup, font: 'Mono', alignment: 'center', fontSize: 8, color: '#444', margin: [0, 6, 0, 0] });
         else baris[baris.length - 1].margin = [0, 0, 0, 0];
         return baris;
       };
@@ -303,7 +309,7 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
   const CACHE_GAMBAR = new Map();
   const muatGambar = (src) => { if (CACHE_GAMBAR.has(src)) return CACHE_GAMBAR.get(src); const pr = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = (e) => { CACHE_GAMBAR.delete(src); rej(e); }; i.src = src; }); if (CACHE_GAMBAR.size > 6) CACHE_GAMBAR.clear(); CACHE_GAMBAR.set(src, pr); return pr; };
   // Tata letak judul sampul (v1.2). Tanpa tata = "Gaya Three A.M. Files" bawaan (font genre, judul di atas, rata tengah).
-  E.TATA_BAWAAN = { font_judul: '', ukuran: 1, x: 0.5, y: 0.1, rata: 'center', bayangan: 'otomatis', garis_tepi: false };
+  E.TATA_BAWAAN = { font_judul: '', ukuran: 1, x: 0.5, y: 0.6, rata: 'left', bayangan: 'otomatis', garis_tepi: false };
   E.tataSampul = (p) => Object.assign({}, E.TATA_BAWAAN, (p.sampul && p.sampul.tata) || {});
   E.fontJudul = (p) => E.tataSampul(p).font_judul || NV.genreEfektif(p).sampul.font_judul;
   E.promosiBersih = (p) => { const pr = NV.salin(p.promosi.final); const tg = pr.tagar; const out = NV.perbaikiPublik(NV.perbaikiObjek(pr).nilai); out.tagar = NV.rapikanTagar(p, (tg || []).map(NV.gantiNovelaTagar)); return out; };
@@ -372,12 +378,17 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
     let y = Math.max(h * 0.02, Math.min(h * 0.9 - tinggiBlok, h * tata.y));
     const xJangkar = tata.rata === 'left' ? Math.max(w * 0.06, w * tata.x - lebar / 2) : tata.rata === 'right' ? Math.min(w * 0.94, w * tata.x + lebar / 2) : Math.max(lebar / 2 + w * 0.02, Math.min(w - lebar / 2 - w * 0.02, w * tata.x));
     if (!pakaiGambar) {
-      // bentuk dekoratif diletakkan di ruang yang jauh dari blok judul agar teks tidak tenggelam
-      const tengahJudul = (y + tinggiBlok / 2) / h; const atas = tengahJudul < 0.5; const r = Math.min(w, h) * 0.27;
-      ctx.fillStyle = hexKeRgba(pal[1], 0.9); ctx.beginPath(); ctx.arc(w * 0.88, atas ? Math.max(y + tinggiBlok + r * 1.1, h * 0.72) : Math.min(y - r * 1.1, h * 0.24), r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = hexKeRgba(pal[3], 0.85); ctx.fillRect(0, atas ? h * 0.84 : h * 0.06, w, h * 0.045);
-      ctx.strokeStyle = hexKeRgba(pal[2], 0.25); ctx.lineWidth = Math.max(2, w * 0.004); ctx.strokeRect(w * 0.05, h * 0.035, w * 0.9, h * 0.93);
+      // tanda air 03:00 samar, jauh dari kesan bingkai/lingkaran
+      E.tandaAir(ctx, w / 2, (y + tinggiBlok / 2) / h < 0.5 ? h * 0.8 : h * 0.42, w * 0.84, hexKeRgba(E.warnaTerbaca(pal[0], '#FFFFFF', ['#000000'], 1), 0.06));
     }
+    // strip atas: nama pena bergaya mesin ketik
+    await muatFont(['IBM Plex Mono', 'Oswald']);
+    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = E.AKSEN; ctx.fillRect(w * 0.07, h * 0.045, w * 0.06, Math.max(3, h * 0.004));
+    ctx.font = `600 ${Math.round(hb * 0.018)}px "IBM Plex Mono", "Courier New", monospace`; try { ctx.letterSpacing = Math.round(w * 0.006) + 'px'; } catch (e) { /* lama */ }
+    { const ra = pakaiGambar ? rataArea(ctx, w * 0.07, h * 0.055, w * 0.5, hb * 0.03) : null; ctx.fillStyle = ra ? E.warnaTerbaca(ra, '#FFFFFF', ['#111111'], 3) : E.warnaTerbaca(pal[0], '#FFFFFF', ['#111111'], 3); }
+    ctx.fillText('THREE A.M. FILES', w * 0.07, h * 0.058); ctx.restore();
+    // garis merah tebal di atas judul (mengikuti rata judul)
+    { const gx = tata.rata === 'left' ? xJangkar : tata.rata === 'right' ? xJangkar - w * 0.1 : xJangkar - w * 0.05; ctx.fillStyle = E.AKSEN; ctx.fillRect(gx, Math.max(h * 0.02, y - hb * 0.03), w * 0.1, Math.max(4, h * 0.006)); }
     // judul otomatis: baca kecerahan area judul (ilustrasi atau latar), pilih warna yang terbaca
     if (!s.warna_judul) { const kiri = tata.rata === 'left' ? xJangkar : tata.rata === 'right' ? xJangkar - lebar : xJangkar - lebar / 2; const rata = rataArea(ctx, kiri, y, lebar, tinggiBlok); if (rata) warnaJudul = pakaiGambar ? E.warnaTerbaca(rata, '#FFFFFF', [pal[2], pal[0]], 3) : E.warnaTerbaca(rata, pal[2], [pal[1], pal[0]], 3); }
     ctx.fillStyle = warnaJudul;
@@ -395,7 +406,7 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
     ctx.shadowBlur = 0; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
     const up = Math.round(hb * 0.03); ctx.font = `600 ${up}px "${ge.font_sub}", Georgia, serif`;
     { const rata = pakaiGambar ? rataArea(ctx, w * 0.3, h * 0.9, w * 0.4, up * 1.4) : null; ctx.fillStyle = s.warna_pena || (rata ? E.warnaTerbaca(rata, '#FFFFFF', [pal[2]], 3) : E.warnaTerbaca(pal[0], pal[2], [pal[1]], 3)); }
-    ctx.fillText(pen, w / 2, h * 0.93);
+    E.gambarStempel(ctx, w * 0.84, h * 0.91, w * 0.2);
     return c;
   };
   const kanvasKeBlob = (c, tipe, q) => new Promise((res) => c.toBlob(res, tipe || 'image/jpeg', q || 0.92));
@@ -403,38 +414,47 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
   E.sampulMiniKarya = async (p, x, lebar) => {
     const w = lebar || 520, h = Math.round(w * 1.6); const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d');
     if (x && x.sampul) { try { coverFit(ctx, await muatGambar(x.sampul), 0, 0, w, h); return c; } catch (e) { /* jatuh ke tipografi */ } }
-    const pal = E.palet(p); await muatFont(['DM Serif Display', 'Lora']);
-    const latar = (x && x.warna) || pal[2]; ctx.fillStyle = latar; ctx.fillRect(0, 0, w, h);
-    const teks = E.warnaTerbaca(latar, '#FFFFFF', [pal[0], '#111111'], 4.5);
-    ctx.strokeStyle = hexKeRgba(pal[1], 0.8); ctx.lineWidth = w * 0.012; ctx.strokeRect(w * 0.07, h * 0.05, w * 0.86, h * 0.9);
-    ctx.fillStyle = teks; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    const f = pasTeks(ctx, (x && x.judul) || '', '{u}px "DM Serif Display", Georgia, serif', w * 0.74, Math.round(w * 0.13), 4, Math.round(w * 0.06));
-    let y = h * 0.42 - (f.baris.length * f.u * 1.1) / 2; f.baris.forEach((b) => { ctx.font = `${f.u}px "DM Serif Display", Georgia, serif`; ctx.fillText(b, w / 2, y); y += f.u * 1.1; });
-    ctx.font = `600 ${Math.round(w * 0.06)}px Lora, Georgia, serif`; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.snap.dna.pen_name, w / 2, h * 0.88);
+    await muatFont(['Oswald', 'IBM Plex Mono']);
+    ctx.fillStyle = (x && x.warna) || '#131518'; ctx.fillRect(0, 0, w, h);
+    E.tandaAir(ctx, w / 2, h * 0.58, w * 0.86, 'rgba(255,255,255,.05)');
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = E.AKSEN; ctx.font = `600 ${Math.round(w * 0.04)}px "IBM Plex Mono", monospace`; ctx.fillText('THREE A.M. FILES', w * 0.08, h * 0.05);
+    ctx.fillRect(w * 0.08, h * 0.62, w * 0.16, h * 0.008);
+    ctx.fillStyle = '#F2F2F2'; const f = pasTeks(ctx, String((x && x.judul) || '').toUpperCase(), '700 {u}px Oswald, "Arial Narrow", Impact, sans-serif', w * 0.84, Math.round(w * 0.13), 4, Math.round(w * 0.06));
+    let y = h * 0.65; f.baris.forEach((b) => { ctx.font = `700 ${f.u}px Oswald, "Arial Narrow", Impact, sans-serif`; ctx.fillText(b, w * 0.08, y); y += f.u * 1.05; });
+    E.gambarStempel(ctx, w * 0.8, h * 0.11, w * 0.24);
     return c;
   };
+
   E.sampulBlob = async (p, w, h) => { if (p.sampul && p.sampul.gambar_final && w === 1600 && h === 2560) return (await fetch(p.sampul.gambar_final)).blob(); return kanvasKeBlob(await E.gambarSampul(p, w, h)); };
   E.sampulDataURL = async (p, w, h) => { if (p.sampul && p.sampul.gambar_final && w === 1600 && h === 2560) return p.sampul.gambar_final; return (await E.gambarSampul(p, w, h)).toDataURL('image/jpeg', 0.9); };
 
-  // ---------- identitas visual Three A.M. Files: monogram & ornamen (digambar, tanpa aset luar) ----------
+  // ---------- identitas visual Three A.M. Files: stempel "03:00 FILES" & ornamen garis miring ----------
+  E.AKSEN = '#C1121F';
+  // Tanda air angka 03:00 yang selalu muat di lebar yang diberikan
+  E.tandaAir = (ctx, cx, yDasar, lebarMaks, warna) => { ctx.save(); ctx.fillStyle = warna; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; let u = Math.round(lebarMaks * 0.5); ctx.font = `700 ${u}px Oswald, Impact, sans-serif`; const lb = ctx.measureText('03:00').width; if (lb > lebarMaks) { u = Math.floor(u * lebarMaks / lb); ctx.font = `700 ${u}px Oswald, Impact, sans-serif`; } ctx.fillText('03:00', cx, yDasar); ctx.restore(); };
+  // Stempel persegi miring seperti cap karet; cx, cy = pusat, lebar = lebar kotak
+  E.gambarStempel = (ctx, cx, cy, lebar, o) => {
+    o = o || {}; const warna = o.warna || E.AKSEN; const tinggi = lebar * 0.6;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate((o.sudut != null ? o.sudut : -4) * Math.PI / 180);
+    ctx.strokeStyle = warna; ctx.lineWidth = Math.max(2, lebar * 0.035); ctx.strokeRect(-lebar / 2, -tinggi / 2, lebar, tinggi);
+    ctx.lineWidth = Math.max(1, lebar * 0.01); ctx.strokeRect(-lebar / 2 + lebar * 0.05, -tinggi / 2 + lebar * 0.05, lebar * 0.9, tinggi - lebar * 0.1);
+    ctx.fillStyle = warna; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `700 ${Math.round(lebar * 0.36)}px Oswald, "Arial Narrow", Impact, sans-serif`; ctx.fillText('03:00', 0, tinggi * 0.12);
+    ctx.font = `600 ${Math.round(lebar * 0.12)}px "IBM Plex Mono", "Courier New", monospace`; try { ctx.letterSpacing = Math.round(lebar * 0.04) + 'px'; } catch (e) { /* lama */ }
+    ctx.fillText('FILES', lebar * 0.02, tinggi * 0.36); ctx.restore();
+  };
+  // "monogram" (nama lama dipertahankan): stempel + nama pena bergaya mesin ketik di bawahnya
   E.monogram = async (p, ukuran, o) => {
-    o = o || {};
-    const pal = E.palet(p); await muatFont(['Oswald', 'DM Serif Display']);
-    const S = ukuran || 240; const c = document.createElement('canvas'); c.width = S; c.height = S; const ctx = c.getContext('2d');
-    ctx.strokeStyle = pal[1]; ctx.lineWidth = S * 0.035; ctx.beginPath(); ctx.arc(S / 2, S / 2, S * 0.44, 0, Math.PI * 2); ctx.stroke();
-    ctx.lineWidth = S * 0.012; ctx.beginPath(); ctx.arc(S / 2, S / 2, S * 0.38, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = o.warna || (o.terang ? pal[0] : pal[2]); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = `700 ${Math.round(S * 0.46)}px "Oswald", "DM Serif Display", Georgia, serif`; ctx.fillText('3', S * 0.5, S * 0.6);
-    ctx.fillStyle = pal[1]; ctx.font = `700 ${Math.round(S * 0.11)}px "Oswald", Georgia, serif`; ctx.fillText('A.M.', S * 0.5, S * 0.76);
+    o = o || {}; await muatFont(['Oswald', 'IBM Plex Mono']);
+    const W = ukuran || 480, Hh = Math.round(W * 0.62); const c = document.createElement('canvas'); c.width = W; c.height = Hh; const ctx = c.getContext('2d');
+    const lb = W * 0.56; E.gambarStempel(ctx, lb / 2 + W * 0.04, Hh * 0.36, lb, { warna: o.warnaStempel || E.AKSEN });
+    if (o.tanpaNama !== true) { ctx.fillStyle = o.warna || (o.terang ? '#ffffff' : '#161616'); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.font = `600 ${Math.round(W * 0.062)}px "IBM Plex Mono", "Courier New", monospace`; try { ctx.letterSpacing = Math.round(W * 0.01) + 'px'; } catch (e) { /* lama */ } ctx.fillText(String(p.snap.dna.pen_name || '').toUpperCase(), W * 0.04, Hh * 0.9); }
     return c;
   };
   E.ornamen = async (p, lebar, opsiOrn) => {
-    const pal = E.palet(p); const W = lebar || 480, Hh = Math.round(W * 0.16); const garisW = opsiOrn && opsiOrn.warna ? opsiOrn.warna : pal[2];
-    const c = document.createElement('canvas'); c.width = W; c.height = Hh; const ctx = c.getContext('2d'); const cy = Hh / 2;
-    const belah = (x, r, warna) => { ctx.fillStyle = warna; ctx.beginPath(); ctx.moveTo(x, cy - r); ctx.lineTo(x + r, cy); ctx.lineTo(x, cy + r); ctx.lineTo(x - r, cy); ctx.closePath(); ctx.fill(); };
-    const garis = (x1, x2) => { const g = ctx.createLinearGradient(x1, 0, x2, 0); g.addColorStop(0, hexKeRgba(garisW, 0)); g.addColorStop(x1 < x2 ? 1 : 0, hexKeRgba(garisW, 0.7)); ctx.strokeStyle = g; ctx.lineWidth = Math.max(2, Hh * 0.05); ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke(); };
-    garis(W * 0.06, W * 0.4); garis(W * 0.94, W * 0.6);
-    belah(W / 2, Hh * 0.36, pal[1]); belah(W * 0.44, Hh * 0.16, garisW); belah(W * 0.56, Hh * 0.16, garisW);
+    const W = lebar || 480, Hh = Math.round(W * 0.16); const warna = (opsiOrn && opsiOrn.warna) || E.AKSEN;
+    const c = document.createElement('canvas'); c.width = W; c.height = Hh; const ctx = c.getContext('2d'); ctx.strokeStyle = warna; ctx.lineWidth = Math.max(2, Hh * 0.1); ctx.lineCap = 'butt';
+    [-1, 0, 1].forEach((k) => { const x = W / 2 + k * Hh * 0.9; ctx.beginPath(); ctx.moveTo(x + Hh * 0.18, Hh * 0.2); ctx.lineTo(x - Hh * 0.18, Hh * 0.8); ctx.stroke(); });
     return c;
   };
 
@@ -445,8 +465,8 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
     const wb = E.warnaBelakang(p); const latarK = o.latar || wb.latar; const teksK = o.latar ? E.warnaTerbaca(o.latar, pal[0], [pal[2]]) : wb.teks;
     ctx.fillStyle = latarK; ctx.fillRect(0, 0, w, h);
     // dekorasi sudut, jauh dari area teks
-    ctx.fillStyle = hexKeRgba(pal[1], 0.22); ctx.beginPath(); ctx.arc(w * 1.02, -h * 0.02, w * 0.26, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = hexKeRgba(pal[3], 0.16); ctx.beginPath(); ctx.arc(-w * 0.04, h * 1.02, w * 0.22, 0, Math.PI * 2); ctx.fill();
+    E.tandaAir(ctx, w / 2, h * 0.66, w * 0.84, hexKeRgba(teksK, 0.05));
+    ctx.fillStyle = E.AKSEN; ctx.fillRect(w * 0.09, h * 0.045, w * 0.1, Math.max(4, h * 0.005));
     const tepi = w * 0.09; let atas = h * 0.08; let bawah = h - h * 0.09;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = teksK;
     if (o.label) { ctx.font = `600 ${Math.round(w * 0.026)}px "${ge.font_sub}", Georgia, serif`; ctx.globalAlpha = 0.8; ctx.fillText(o.label.toUpperCase().split('').join(String.fromCharCode(8202)), w / 2, atas); ctx.globalAlpha = 1; atas += w * 0.06; }
@@ -477,34 +497,35 @@ ${gaya('Kecil', 'Teks Kecil', '<w:spacing w:after="160"/><w:ind w:firstLine="0"/
   E.kartuPromo = async (p, w, h, kutipan, catatanBawah) => E.kartuTeks(p, w, h, { teks: kutipan, kutip: true, sampulMini: true, kaki: catatanBawah });
 
   // ---------- sampul belakang ----------
-  E.sampulBelakang = async (p, w, h) => {
-    const ge = NV.genreEfektif(p); const pal = E.palet(p); const fJ = E.fontJudul(p); await muatFont([fJ, ge.sampul.font_sub]);
-    const b = p.blurb.final || {}; const k = p.konsep.final; const dna = p.snap.dna; const wb = E.warnaBelakang(p);
+  // Sampul belakang: latar gelap, angka 03:00 samar sebagai tanda air, tagline kapital, blurb, stempel
+  E.sampulBelakang = async (p, w, h, opsi) => {
+    await muatFont(['Oswald', 'IBM Plex Mono', 'Source Serif 4']);
+    const b = p.blurb.final || {}; const k = p.konsep.final; const dna = p.snap.dna; const LATAR = '#121418', TEKS = '#EDEDED';
     const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d');
-    ctx.fillStyle = wb.latar; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = hexKeRgba(pal[1], 0.18); ctx.beginPath(); ctx.arc(w * 0.95, h * 0.04, w * 0.3, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = hexKeRgba(wb.teks, 0.25); ctx.lineWidth = Math.max(2, w * 0.003); ctx.strokeRect(w * 0.05, h * 0.035, w * 0.9, h * 0.93);
-    const tepi = w * 0.12; let y = h * 0.1; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = wb.teks;
-    const tg = E.publik(b.tagline || ''); if (tg) { const f = pasTeks(ctx, tg, `{u}px "${fJ}", Georgia, serif`, w - 2 * tepi, Math.round(w * 0.06), 3, Math.round(w * 0.035)); f.baris.forEach((x) => { ctx.font = `${f.u}px "${fJ}", Georgia, serif`; ctx.fillText(x, w / 2, y); y += f.u * 1.15; }); y += h * 0.03; }
-    const orn = await E.ornamen(p, Math.round(w * 0.3), { warna: wb.teks }); ctx.drawImage(orn, (w - orn.width) / 2, y); y += orn.height + h * 0.03;
-    // area bawah (sampul mini + identitas) dipesan dulu, lalu blurb mengecil sampai muat di sisa ruang
-    const sw = w * 0.2, sh = sw * (h / w), sx = tepi, sy = h * 0.93 - sh - h * 0.03;
-    const batasBawah = sy - h * 0.035; const ruang = Math.max(h * 0.1, batasBawah - y);
-    const blurb = E.publik(b.blurb_panjang || k.logline); ctx.textAlign = 'left';
-    const fontB = `{u}px "${ge.sampul.font_sub}", Georgia, serif`; const minU = Math.round(w * 0.019);
-    let f = pasTeks(ctx, blurb, fontB, w - 2 * tepi, Math.round(w * 0.032), 60, minU);
+    ctx.fillStyle = LATAR; ctx.fillRect(0, 0, w, h);
+    // tanda air 03:00
+    E.tandaAir(ctx, w / 2, h * 0.76, w * 0.84, 'rgba(255,255,255,.05)');
+    const tepi = w * 0.1; let y = h * 0.06; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = E.AKSEN; ctx.font = `600 ${Math.round(w * 0.022)}px "IBM Plex Mono", "Courier New", monospace`; try { ctx.letterSpacing = Math.round(w * 0.006) + 'px'; } catch (e) { /* lama */ }
+    ctx.fillText(`THREE A.M. FILES${opsi && opsi.dewasa ? '   ·   18+' : ''}`, tepi, y); try { ctx.letterSpacing = '0px'; } catch (e) { /* lama */ } y += h * 0.06;
+    ctx.fillStyle = TEKS;
+    const tg = E.publik(b.tagline || ''); if (tg) { const f = pasTeks(ctx, tg.toUpperCase(), '700 {u}px Oswald, "Arial Narrow", Impact, sans-serif', w - 2 * tepi, Math.round(w * 0.068), 4, Math.round(w * 0.04)); f.baris.forEach((x) => { ctx.font = `700 ${f.u}px Oswald, "Arial Narrow", Impact, sans-serif`; ctx.fillText(x, tepi, y); y += f.u * 1.06; }); y += h * 0.02; }
+    ctx.fillStyle = E.AKSEN; ctx.fillRect(tepi, y, w * 0.08, Math.max(4, h * 0.005)); y += h * 0.04;
+    // area bawah dipesan dulu: stempel + identitas
+    const batasBawah = h * 0.8; const ruang = Math.max(h * 0.1, batasBawah - y);
+    const blurb = E.publik(b.blurb_panjang || k.logline); const fontB = '{u}px "Source Serif 4", Georgia, serif'; const minU = Math.round(w * 0.019);
+    let f = pasTeks(ctx, blurb, fontB, w - 2 * tepi, Math.round(w * 0.031), 60, minU);
     while (f.baris.length * f.u * 1.5 > ruang && f.u > minU) f = pasTeks(ctx, blurb, fontB, w - 2 * tepi, Math.max(minU, Math.floor(f.u * 0.94)), 60, minU);
     let baris = f.baris; const muat = Math.max(1, Math.floor(ruang / (f.u * 1.5)));
     if (baris.length > muat) { baris = baris.slice(0, muat); baris[muat - 1] = baris[muat - 1].replace(/\s+\S*$/, '') + '…'; c.peringatan = 'Blurb panjang terlalu panjang untuk sampul belakang dan dipotong. Persingkat blurb_panjang atau kecilkan isinya.'; }
-    baris.forEach((x) => { ctx.font = fontB.replace('{u}', f.u); ctx.fillText(x, tepi, y); y += f.u * 1.5; });
-    // bawah: sampul mini + identitas
-    const sp = await E.gambarSampul(p, 640, Math.round(640 * h / w)); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; ctx.drawImage(sp, sx, sy, sw, sh); ctx.shadowBlur = 0;
-    const mono = await E.monogram(p, Math.round(w * 0.12), { warna: wb.teks }); const kx = sx + sw + w * 0.06; let ky = sy + sh * 0.3;
-    ctx.drawImage(mono, kx, ky); ky += mono.height + h * 0.015;
-    ctx.fillStyle = wb.teks; ctx.textBaseline = 'top';
-    [[`600 ${Math.round(w * 0.036)}px "${ge.sampul.font_sub}"`, dna.pen_name], [`${Math.round(w * 0.026)}px "${ge.sampul.font_sub}"`, dna.handle]].forEach(([fn, t]) => { if (!t) return; ctx.font = fn + ', Georgia, serif'; ctx.fillText(t, kx, ky); ky += parseInt(fn.match(/(\d+)px/)[1], 10) * 1.45; });
+    ctx.fillStyle = 'rgba(237,237,237,.88)'; baris.forEach((x) => { ctx.font = fontB.replace('{u}', f.u); ctx.fillText(x, tepi, y); y += f.u * 1.5; });
+    // bawah: stempel kiri, nama pena & handle kanan
+    E.gambarStempel(ctx, tepi + w * 0.13, h * 0.89, w * 0.26);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = TEKS; ctx.font = `600 ${Math.round(w * 0.026)}px "IBM Plex Mono", monospace`; ctx.fillText(String(dna.pen_name || '').toUpperCase(), w - tepi, h * 0.895);
+    if (dna.handle) { ctx.fillStyle = 'rgba(237,237,237,.7)'; ctx.font = `${Math.round(w * 0.022)}px "IBM Plex Mono", monospace`; ctx.fillText(dna.handle, w - tepi, h * 0.925); }
     return c;
   };
+
 
   // ---------- paket promosi ----------
   E.tautanAjakan = (p) => { const r = p.rilis || {}; const dna = p.snap.dna; return r.tautan_ajakan === 'lynk' ? (dna.tautan_toko || '') : r.tautan_ajakan === 'karyakarsa' ? (r.url_karyakarsa || '') : r.tautan_ajakan === 'kustom' ? (r.url_kustom || '') : ''; };
